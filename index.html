@@ -92,11 +92,47 @@ a:focus-visible{outline:2px solid var(--accent-soft);outline-offset:3px}
 @media (max-width: 340px){
   header{padding-left:16px!important;padding-right:16px!important}
 }
+/* Keep navigation available while scrolling on every screen. */
+header{position:sticky!important;top:12px;z-index:1000}
+@media(max-width:600px){header{top:8px}.mobile-menu.is-open nav{max-height:min(360px,calc(100dvh - 95px));overflow-y:auto;overscroll-behavior:contain}}
 /* Hide the hero until GSAP plays its intro (only when JS is running). */
 .js header,.js #top>*{visibility:hidden}
+
+/* Design inspired by the reference: centered hero, capsule navigation and card grids. */
+:root{--base:#03143c;--section:#061b47;--card:#081f50;--border:#153465;--divider:#203b69;--outline:#345780;--accent:#42c7ef;--accent-soft:#7bdef8;--body-soft:#c4d0e6;--body-muted:#9baecc}
+body>div{background:radial-gradient(ellipse 48% 510px at 50% 310px,rgba(23,134,174,.22),transparent 75%),var(--base)!important}
+header{position:relative;z-index:100;max-width:1000px!important;width:calc(100% - 48px);margin:18px auto 0!important;padding:8px 12px 8px 24px!important;border:1px solid #1b3a69;border-radius:999px;background:rgba(4,23,63,.94);box-shadow:0 12px 40px rgba(0,0,0,.12)}
+header nav a{font-size:14px!important}header nav a:last-child{border-radius:999px!important;box-shadow:0 0 22px rgba(66,199,239,.26)}
+#top{align-items:center!important;text-align:center;padding:128px 24px 42px!important;gap:22px!important}
+#top>p:first-child{display:inline-flex;background:#0b3256;border:1px solid #24536f;border-radius:999px;padding:8px 17px;font-size:12px!important;letter-spacing:.06em!important}
+#top>p:first-child:before{content:'●';margin-right:8px;color:#50d3f2}
+.hero-title{margin:2px 0 0;font-size:clamp(48px,6.2vw,82px);line-height:1.02;font-weight:800;letter-spacing:-.055em;max-width:900px}
+.hero-title span{background:linear-gradient(100deg,#70e9ff,#29b1df);color:transparent;background-clip:text}
+#top>p:nth-of-type(2){max-width:660px!important;font-size:19px!important;line-height:1.65;color:#c2d0e5!important}
+.availability{margin:0;color:#a8bbd6;font-size:14px;display:flex;align-items:center;gap:9px}
+.dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#42c7ef}
+#top>div{justify-content:center;margin-top:8px!important}#top>div a,#contact>div>div a{border-radius:12px!important}
+#top>div a:first-child,#contact>div>div a:first-child{box-shadow:0 8px 28px rgba(33,187,226,.23)}
+.hero-highlights{max-width:800px;margin:35px auto 92px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.hero-highlights div{display:flex;flex-direction:column;gap:5px;color:#a2b4d0;font-size:14px}.hero-highlights strong{color:#73dff9;font-size:24px}
+section:not(#top){border-top:1px solid rgba(48,84,133,.35)!important}
+section:not(#top)>div{max-width:1160px!important;padding:100px 24px!important;gap:48px!important}
+#services>div>div:first-child,#team>div>div:first-child,#process>div>div:first-child{text-align:center;align-items:center}
+section h2{font-size:clamp(32px,4vw,52px)!important;line-height:1.12!important}
+#services article,#team article{border:1px solid #193967!important;background:#09204b!important;border-radius:20px!important;padding:30px!important;box-shadow:0 16px 44px rgba(0,0,0,.08)}
+#services article h3{font-size:21px!important}#services article p,#team article p{line-height:1.65}
+#process{background:#06183f!important}#process article{background:#091f4b;border:1px solid #193967!important;border-radius:16px;padding:25px!important}
+#work .proj{border-radius:14px;margin:4px 0;padding:26px 20px!important;transition:background .2s ease,border-color .2s ease!important}#work .proj:hover{background:#0a2655!important}
+#team{background:#06183f!important}#team .cv-link{min-height:44px;background:#0c2c56}
+#contact>div{align-items:center!important;text-align:center;background:radial-gradient(ellipse at center,rgba(31,159,199,.16),transparent 65%)}#contact>div>div{justify-content:center}
+footer{background:#031135!important}
+@media(max-width:900px){header{width:calc(100% - 32px);padding-left:18px!important}#top{padding-top:100px!important}.hero-highlights{margin-bottom:70px}section:not(#top)>div{padding:78px 24px!important}}
+@media(max-width:600px){header{width:calc(100% - 32px);padding:9px 12px 9px 16px!important;border-radius:22px;grid-template-columns:minmax(0,1fr) auto}header> a img{height:25px!important}.mobile-menu nav{background:#0b2753!important}.mobile-menu.is-open nav{margin-top:10px!important}#top{padding:86px 20px 36px!important;gap:20px!important}.hero-title{font-size:clamp(44px,11vw,66px);line-height:1.04}#top>p:nth-of-type(2){font-size:17px!important}#top>div{width:100%}#top>div a{flex:1 1 145px!important;padding-left:12px!important;padding-right:12px!important}.hero-highlights{padding:0 20px;margin:24px auto 60px;gap:6px}.hero-highlights div{font-size:11px}.hero-highlights strong{font-size:20px}section:not(#top)>div{padding:70px 20px!important;gap:30px!important}#services article,#team article{padding:24px!important}#process article{padding:22px!important}#contact>div>div{width:100%}#work .proj{padding:22px 4px!important}}
+@media(max-width:340px){.hero-title{font-size:40px}#top>div a{flex-basis:100%!important}}
+
 </style>
 <script>
-document.documentElement.classList.add('js');
+// Content remains visible if animation assets are unavailable.
 // Safety net: if GSAP fails to load, show everything anyway.
 setTimeout(function () { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
 </script>
@@ -124,16 +160,16 @@ setTimeout(function () { if (!window.gsap) document.documentElement.classList.re
 
 <section id="top" style="max-width: 1160px; margin: 0 auto; padding: 96px 24px 112px; display: flex; flex-direction: column; gap: 28px">
 <p style="margin: 0; font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent)">UI/UX Design · Frontend Development · Cairo, Egypt</p>
-<h1 style="margin: 0; line-height: 0"><img src="logo.png" alt="undefine" style="width: min(100%, 720px); height: auto; display: block"></h1>
-<p style="margin: 0; font-size: clamp(24px, 3vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">From <span style="color: var(--muted)">undefined</span> to <span style="color: var(--accent)">defined.</span></p>
+<h1 class="hero-title">From undefined<br><span>to defined.</span></h1>
 <p style="margin: 0; font-size: clamp(18px, 1.7vw, 22px); color: var(--body-soft); max-width: 640px">We are two people working together: a UI/UX designer and a frontend developer. We design your idea first, then build it into a fast, responsive website.</p>
-<p style="margin: 0; font-size: 15px; color: var(--body-soft); display: flex; align-items: center; gap: 10px"><span class="dot" aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block"></span>Available for new projects · Working online</p>
+<p class="availability"><span class="dot" aria-hidden="true"></span> Available for new projects · Working online</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
 <a href="#contact" style="color: var(--button-text); background: var(--accent); text-decoration: none; font-size: 17px; font-weight: 600; padding: 15px 28px; border-radius: 10px">Start a project</a>
 <a href="#work" style="color: var(--text); border: 1px solid var(--outline); text-decoration: none; font-size: 17px; font-weight: 600; padding: 14px 28px; border-radius: 10px">See our work</a>
 </div>
 </section>
 
+<div class="hero-highlights" aria-label="What we do"><div><strong>01</strong><span>Thoughtful design</span></div><div><strong>02</strong><span>Frontend development</span></div><div><strong>03</strong><span>Learning together</span></div></div>
 <section id="services" style="border-top: 1px solid var(--border)">
 <div style="max-width: 1160px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 44px">
 <div style="display: flex; flex-direction: column; gap: 10px">
@@ -414,6 +450,7 @@ setTimeout(function () { if (!window.gsap) document.documentElement.classList.re
 <a href="https://www.linkedin.com/in/mahmoud-amer~" style="color: var(--text); border: 1px solid var(--outline); text-decoration: none; font-size: 17px; font-weight: 600; padding: 14px 28px; border-radius: 10px">LinkedIn</a>
 <a href="https://github.com/Mahmoud-Said-Mahmoud" style="color: var(--text); border: 1px solid var(--outline); text-decoration: none; font-size: 17px; font-weight: 600; padding: 14px 28px; border-radius: 10px">GitHub</a>
 <a href="https://www.youtube.com/channel/UC0ycSS07ri1rEaOlWALb_UA" style="color: var(--text); border: 1px solid var(--outline); text-decoration: none; font-size: 17px; font-weight: 600; padding: 14px 28px; border-radius: 10px">YouTube</a>
+<a href="https://www.linkedin.com/company/undefine-company/" style="color: var(--text); border: 1px solid var(--outline); text-decoration: none; font-size: 17px; font-weight: 600; padding: 14px 28px; border-radius: 10px">Company LinkedIn</a>
 </div>
 </div>
 </section>
@@ -430,72 +467,39 @@ setTimeout(function () { if (!window.gsap) document.documentElement.classList.re
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script>
 (function () {
-  var root = document.documentElement;
-  if (!window.gsap || !window.ScrollTrigger) { root.classList.remove('js'); return; }
+  // Content is visible by default, including when the animation libraries fail.
+  if (!window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
+  var media = gsap.matchMedia();
+  media.add('(prefers-reduced-motion: no-preference)', function () {
+    var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    intro.from('header', { y: -18, opacity: 0, duration: .55 })
+      .from('#top > p:first-child', { y: 14, opacity: 0, duration: .5 }, '-=.3')
+      .from('.hero-title', { y: 28, opacity: 0, duration: .8, ease: 'power2.out' }, '-=.25')
+      .from('#top > p:not(:first-child), #top > div', { y: 16, opacity: 0, duration: .55, stagger: .1 }, '-=.45')
+      .from('.hero-highlights > div', { y: 18, opacity: 0, duration: .5, stagger: .12 }, '-=.25');
 
-  var mm = gsap.matchMedia();
-
-  // Reduced motion: just show everything, no animation.
-  mm.add('(prefers-reduced-motion: reduce)', function () {
-    gsap.set('header, #top > *', { autoAlpha: 1 });
-  });
-
-  mm.add('(prefers-reduced-motion: no-preference)', function () {
-    // 1) Hero intro
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('header', { autoAlpha: 0, y: -20 }, { autoAlpha: 1, y: 0, duration: 0.6 })
-      .fromTo('#top > p:first-child', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.6 }, '-=0.3')
-      .fromTo('#top > h1', { autoAlpha: 0, y: 40, scale: 0.96, filter: 'blur(10px)' },
-        { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 1, ease: 'expo.out' }, '-=0.3')
-      .fromTo('#top > *:nth-child(n+3)', { autoAlpha: 0, y: 24 },
-        { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.12 }, '-=0.6');
-
-    // Pulsing "available" dot
-    gsap.to('.dot', { scale: 1.6, opacity: 0.4, duration: 0.9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-
-    // 2) Section headings reveal on scroll
-    gsap.utils.toArray('section:not(#top) > div > div:first-child, #contact > div').forEach(function (head) {
-      gsap.from(head.children, {
-        autoAlpha: 0, y: 30, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: head, start: 'top 85%', once: true }
+    gsap.to('.dot', { opacity: .45, scale: 1.25, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    gsap.utils.toArray('section:not(#top) > div > div:first-child').forEach(function (heading) {
+      gsap.from(heading.children, { y: 22, opacity: 0, duration: .65, stagger: .08, ease: 'power2.out',
+        scrollTrigger: { trigger: heading, start: 'top 90%', once: true } });
+    });
+    ['#services article', '#process article', '#work .proj', '#team article', '#experience article'].forEach(function (selector) {
+      ScrollTrigger.batch(selector, { start: 'top 92%', once: true,
+        onEnter: function (items) { gsap.from(items, { y: 24, opacity: 0, duration: .65, stagger: .08, ease: 'power2.out', overwrite: 'auto' }); }
       });
     });
+    gsap.from('#contact > div > *', { y: 22, opacity: 0, duration: .65, stagger: .09, ease: 'power2.out',
+      scrollTrigger: { trigger: '#contact', start: 'top 88%', once: true } });
 
-    // 3) Cards / rows stagger in, batched as they enter the viewport
-    var groups = [
-      { sel: '#services article', from: { y: 50, scale: 0.97 } },
-      { sel: '#process article', from: { y: 40 } },
-      { sel: '#work .proj', from: { x: -40 } },
-      { sel: '#team article', from: { y: 50 } },
-      { sel: '#experience article', from: { y: 30 } }
-    ];
-    groups.forEach(function (g) {
-      gsap.set(g.sel, Object.assign({ autoAlpha: 0 }, g.from));
-      ScrollTrigger.batch(g.sel, {
-        start: 'top 90%',
-        once: true,
-        onEnter: function (els) {
-          gsap.to(els, { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.8, stagger: 0.1, ease: 'power3.out', overwrite: true });
-        }
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (finePointer.matches) {
+      gsap.utils.toArray('#services article, #team article').forEach(function (card) {
+        var enter = function () { gsap.to(card, { y: -6, duration: .25, ease: 'power2.out', overwrite: 'auto' }); };
+        var leave = function () { gsap.to(card, { y: 0, duration: .25, ease: 'power2.out', overwrite: 'auto' }); };
+        card.addEventListener('mouseenter', enter); card.addEventListener('mouseleave', leave);
       });
-    });
-
-    // Process step numbers count up
-    gsap.utils.toArray('#process article > span').forEach(function (el) {
-      var end = parseInt(el.textContent, 10), obj = { n: 0 };
-      gsap.to(obj, {
-        n: end, duration: 1, ease: 'power1.out',
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        onUpdate: function () { el.textContent = String(Math.round(obj.n)).padStart(2, '0'); }
-      });
-    });
-
-    // 4) Hero logo drifts slightly on scroll (parallax)
-    gsap.to('#top > h1', {
-      yPercent: -18, ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
-    });
+    }
   });
 })();
 </script>
